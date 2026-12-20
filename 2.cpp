@@ -17,8 +17,11 @@ string toBase(int n, int base) {
 }
 
 string nozero(string s) {
-    // убрать ведущие нули
-    return s;
+    int i = 0;
+    while (i < (int)s.length() - 1 && s[i] == '0') {
+        i++;
+    }
+    return s.substr(i);
 }
 
 int main() {
@@ -28,7 +31,43 @@ int main() {
 
     cout << "\nГод: " << year << "\n";
 
-    //перевод и сравнение результатов
+    string binManual = toBase(year, 2);
+    string binStream = bitset<16>(year).to_string();
+    string binTrim   = nozero(binStream);
+
+    cout << "\nДвоичная:\n";
+    cout << "вручную: " << binManual << "\n";
+    cout << "манипуляторы: " << binStream << "\n";
+    if (binManual == binTrim)
+        cout << "совпадает\n";
+    else
+        cout << "не совпадает\n";
+
+    string octManual = toBase(year, 8);
+    stringstream ssOct;
+    ssOct << oct << year;
+    string octStream = ssOct.str();
+
+    cout << "\nВосьмеричная:\n";
+    cout << "вручную:      " << octManual << "\n";
+    cout << "манипуляторы: " << octStream << "\n";
+    if (octManual == octStream)
+        cout << "совпадает\n";
+    else
+        cout << "не совпадает\n";
+
+    string hexManual = toBase(year, 16);
+    stringstream ssHex;
+    ssHex << hex << year;
+    string hexStream = ssHex.str();
+
+    cout << "\nШестнадцатеричная:\n";
+    cout << "вручную:      " << hexManual << "\n";
+    cout << "манипуляторы: " << hexStream << "\n";
+    if (hexManual == hexStream)
+        cout << "совпадает\n";
+    else
+        cout << "не совпадает\n";
 
     return 0;
 }
