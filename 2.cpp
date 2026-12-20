@@ -6,8 +6,14 @@
 using namespace std;
 
 string toBase(int n, int base) {
-    //ручной перевод в систему счисления
-    return "";
+    if (n == 0) return "0";
+    string digits = "0123456789abcdef";
+    string result = "";
+    while (n > 0) {
+        result = digits[n % base] + result;
+        n = n / base;
+    }
+    return result;
 }
 
 string nozero(string s) {
@@ -25,3 +31,4 @@ int main() {
     //перевод и сравнение результатов
 
     return 0;
+}
