@@ -29,6 +29,11 @@ int main() {
     cout << "Введите год: ";
     cin >> year;
 
+    if (cin.fail() || year <= 0) {
+        cout << "Ошибка: год должен быть положительным целым числом.\n";
+        return 1;
+    }
+
     cout << "\nГод: " << year << "\n";
 
     string binManual = toBase(year, 2);
